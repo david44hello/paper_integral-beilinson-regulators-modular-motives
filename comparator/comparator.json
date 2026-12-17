@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ModBeilinsonReg",
+  "definition_names": [],
+  "theorem_names": [
+    "ModBeilinsonReg.eq13_root_product",
+    "ModBeilinsonReg.eq14_boundary_annihilation",
+    "ModBeilinsonReg.sec7_betti_value_ne_zero",
+    "ModBeilinsonReg.sec7_betti_invertible",
+    "ModBeilinsonReg.eq15_cayley_hamilton",
+    "ModBeilinsonReg.sec7_single_prime_correction",
+    "ModBeilinsonReg.thmA_all_primes",
+    "ModBeilinsonReg.thmB_from_thmA",
+    "ModBeilinsonReg.sec6_centrality_eq12",
+    "ModBeilinsonReg.parity_facts",
+    "ModBeilinsonReg.sec3_sec4_degrees",
+    "ModBeilinsonReg.sec4_face_factorization",
+    "ModBeilinsonReg.sec4_cube_homotopy",
+    "ModBeilinsonReg.eq16_range",
+    "ModBeilinsonReg.sec8_self_product",
+    "ModBeilinsonReg.sec8_gamma_factor_at_j1",
+    "ModBeilinsonReg.sec8_hodge_count",
+    "ModBeilinsonReg.sec8_euler_factor_ne_zero",
+    "ModBeilinsonReg.thmB_ramanujan_ten",
+    "ModBeilinsonReg.sec9_degrees",
+    "ModBeilinsonReg.sec9_beta_degree_zero",
+    "ModBeilinsonReg.sec10_beta_fourier",
+    "ModBeilinsonReg.eq19_kernel",
+    "ModBeilinsonReg.sec10_local_hecke_identity",
+    "ModBeilinsonReg.sec10_exponents",
+    "ModBeilinsonReg.sec10_w0_terms",
+    "ModBeilinsonReg.sec10_gamma_residue"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

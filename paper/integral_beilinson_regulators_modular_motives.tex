@@ -1,0 +1,473 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Integrality Costs Nothing in Beilinson's Conjecture for Level-One Modular Forms},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\theoremstyle{plain}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[2][]{\renewcommand{\stmtname}{#2}\if\relax\detokenize{#1}\relax\begin{stmtplain}\else\begin{stmtplain}[#1]\fi}{\end{stmtplain}}
+
+\title[Integrality in Beilinson's conjecture]{Integrality Costs Nothing in Beilinson's Conjecture for Level-One Modular Forms}
+\author{Dave Goel}
+\subjclass[2020]{Primary 19F27; Secondary 11F67, 14C25, 11G18}
+\keywords{Beilinson conjectures, regulators, integral motivic cohomology, Kuga--Sato varieties, Rankin--Selberg $L$-functions, Hecke correspondences}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every tensor product of level-one cuspidal modular motives, in every weight strictly to the right of the central boundary, we prove that the image of the Beilinson regulator is unchanged when motivic cohomology is restricted to classes integral at every finite prime. Here integrality is in the sense of Scholl, with rational coefficients. The statement includes arbitrary tensor length and all realization summands cut out by algebraic correspondences. We do not assume Chow projectors onto individual eigenforms, the standard conjectures or the Tate or Parshin conjectures.
+
+As an application, let \(f\) and \(g\) be normalized cuspidal eigenforms of level one and weights \(k+2\) and \(l+2\). For every integer \(0\le j\le\min(k,l)\) with \(2j<k+l\), we construct an integral motivic class whose projected regulator generates the Beilinson line for the leading term of the Rankin--Selberg \(L\)-function at \(j+1\). This proves the integral existence part of Beilinson's conjecture throughout this range, including self-products. The key is a polynomial in Hecke correspondences which annihilates the localization boundary at a prescribed prime and acts invertibly on the entire parabolic realization. A change of auxiliary level makes the construction work at every prime. Elementary steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{We verify in Lean 4 the algebraic core of the proofs of Theorems A and B, checked with \texttt{lake comparator} using \texttt{nanoda} 0.4.32: a power of the Hecke polynomial that kills the localization boundary at a prime and acts invertibly on the Betti realization, the Cayley--Hamilton correction that keeps every regulator value, and its repetition over the finitely many exceptional primes. The geometric inputs on motivic cohomology and Chow correspondences, the regulator compatibility, and specializations of the cited results of Soul\'e, Deligne and Scholl enter as hypotheses. Lean~source:\newline \url{https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1/lean}}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  Every regulator value on a tensor product of level-one parabolic motives above the central boundary has an integral representative. Equality holds for the rational images, before taking real spans.
+\item
+  For Rankin products at level one this supplies the integrality requirement in the existence conjecture discussed by Brunault and Chida \cite[{Conjecture 1.3 and Remark 1.4}]{BC}. The result includes squares and requires no exclusion at \(m=k+l-2j=2\).
+\item
+  The construction corrects a given class at a chosen finite prime by a rational correspondence. It preserves integrality at every prime where the class was already integral.
+\end{itemize}
+
+Let \(W_k(N)\) denote the smooth projective Kuga--Sato variety obtained by resolving the \(k\)-fold fibre power of the universal generalized elliptic curve at full level \(N\ge3\). We take the whole scheme over \(\mathbb Q\), allowing all values of the Weil pairing. Write \(P_k(N)\) for the product of Scholl's sign projector and the projector onto invariants under change of marking, defined in \S{}2. Fix \(s\ge1\) and positive even integers \(k_1,\ldots,k_s\). Put
+\[
+ d_i=k_i+1,\quad D=\sum_i d_i,\quad X_N=\prod_i W_{k_i}(N),\quad
+ P_N=\boxtimes_i P_{k_i}(N),\quad M_N=(X_N,P_N). \tag{1}
+\]
+The product here is over \(\mathbb Q\). We use rational Chow motives and write \(H_{\mathcal M/\mathbb Z}\) for Scholl's integral subspace of motivic cohomology \cite[{Theorem 1.1.6}]{S}. All classes have rational coefficients. Integrality means extension at the finite primes in this sense. Denominators of rational scalars are unrestricted.
+
+\begin{stmt}{Theorem A}
+Suppose that \(n\) is an integer with \(2(n-1)>D\). For the real Beilinson regulator into \(H_{\mathcal D}^{D+1}(M_{N,\mathbb R},\mathbb R(n))\) we have
+\[
+ r_{\mathcal D} H_{\mathcal M/\mathbb Z}^{D+1}(M_N,\mathbb Q(n))
+ =
+ r_{\mathcal D} H_{\mathcal M}^{D+1}(M_N,\mathbb Q(n)). \tag{2}
+\]
+The equality persists after extension of coefficients to a number field and projection to any summand of the realization defined by algebraic correspondences. It also holds with different auxiliary levels in the different factors.
+\end{stmt}
+
+\begin{stmt}{Theorem B}
+Let \(f,g\) be normalized cuspidal eigenforms of level one of weights \(k+2,l+2\), and let \(E\) be the compositum of their Hecke fields. For
+\[
+ 0\le j\le\min(k,l),\qquad m=k+l-2j>0,\qquad D=k+l+2,\qquad n=D-j, \tag{3}
+\]
+for every full level \(N\ge3\), there is an integral rational class on \(W_k(N)\times W_l(N)\) in degree \(D+1\) and twist \(n\) whose projected regulator generates the \(E\)-line
+\[
+                    L'(f\otimes g,j+1)\, B_{D,n}(f\otimes g). \tag{4}
+\]
+Here the derivative is taken componentwise under all embeddings of \(E\), in motivic normalization. The line \(B_{D,n}\) is the Betti rational structure of \cite[{\S{}\S{}1--2}]{BC} in the one-dimensional Deligne group over \(E\otimes_{\mathbb Q}\mathbb R\). Equivalently one gets \(L(f\otimes g,n)\) times the de Rham rational structure. For example the square of Ramanujan's weight-twelve form gives integral representatives for all ten derivatives at the integers from one through ten. The assertions concern existence. We leave open the size of the kernel and possible further rational regulator values.
+\end{stmt}
+
+\subsection{The obstruction and the idea}
+
+For a single modular form, Deninger and Scholl \cite[{\S{}5.6(2)(iii)}]{DS} report an argument modifying a trick of Soul\'e \cite{So1} giving enough integral elements away from primes dividing the level, while \cite[{\S{}5.6(2)(i)}]{DS} notes that standard conjectures on \(K\)-theory of varieties over finite fields would yield full integrality. Our use of Frobenius provides an unconditional substitute addressing the entire regulator image for tensor products and removing the exceptional primes for level-one realizations.
+
+Scholl \cite[{\S{}2 and Remark 2.3.9}]{S} treats integrality for products of modular curves in degree three and twist two, where Frobenius cycles (including Flach's example) can give genuine obstructions. Brunault and Chida \cite[{Theorem 10.1}]{BC} construct compact rational classes in higher weight and ask about integrality. Kings, Loeffler and Zerbes \cite[{Definition 5.3.1 and Remark 7.1.2}]{KLZ} explain that the Eisenstein input extends over the regular model using a point of exact order \(N\) in Drinfeld's sense, and remark that Scholl's techniques then give integrality of their Rankin--Eisenstein class \(\mathrm{Eis}^{[k,k',j]}_{\mathrm{mot},1,N}\). That remark sketches the argument on the open modular varieties with coefficients; it does not supply a complete proof of an integral lift to the compact product. The new content of Theorem B is a complete unconditional proof on the compact product for every regulator value via Theorem A. We work with arbitrary classes on the projective varieties and allow the class to change while keeping its full regulator. In particular the assertion about a Rankin product is about an integral representative of the prescribed value. It leaves the integrality of a particular original symbol undecided.
+
+At a prime of good reduction the boundary of a class has Frobenius eigenvalue \(p^{n-1}\). The complex absolute values for the realization of (1) are \(p^{D/2}\). This difference alone does not settle the question. A polynomial identity in cohomology need not hold on a higher Chow group. We instead construct a polynomial in \textbf{generic} Hecke correspondences which annihilates the boundary, using an identity in \textbf{special-fibre Chow correspondences}. Its action on Betti cohomology is invertible. A polynomial inverse on that finite-dimensional space lets us keep exactly the regulator we started with. Auxiliary levels remove the restriction on the prime.
+
+Sections 2--7 prove Theorem A. Sections 8--10 apply it to the rational result of \cite{BC} and give a direct level-one calculation, including the extension at the cusps.
+
+\section{The parabolic motive and change of level}
+
+For smooth projective varieties we let a correspondence \(\gamma\) from \(A\) to \(B\) act by
+\[
+              x\longmapsto \mathrm{pr}_{2*}(\gamma\cdot \mathrm{pr}_1^*x).
+\]
+Thus \(\Gamma_a\) acts by pushforward and \(\Gamma_a^t\) by pullback for a morphism \(a\). All absolute correspondences used as operators have degree zero.
+
+Let \(Y(N)\subset X(N)\) be the open and compactified modular curves and let \(\pi:\mathcal E\to Y(N)\) be the universal elliptic curve. Write \(V_k(N)=\mathcal E^k_{/Y(N)}\). On \(W_k(N)\) take the character projector \(e_k\) for
+\[
+       ((\mathbb Z/N)^2\rtimes\{\pm1\})^k\rtimes\mathfrak S_k,
+       \qquad (a,\epsilon,\sigma)\longmapsto
+             \left(\prod_h\epsilon_h\right)\mathrm{sgn}(\sigma).
+\]
+The finite group acts by translations, inversions and permutations. Here a full level-\(N\) marking sends the constant group \((\mathbb Z/N)^2\) to \(E[N]\), as in \cite[{\S{}2.1}]{BC}. The change-of-marking group \(G_N=\mathrm{GL}_2(\mathbb Z/N)\) normalizes the first group and fixes the character. The extension in \cite[{\S{}3.1.0}]{M} concerns the first group. Changes of marking also lift: \(G_N\) acts on the moduli problem over \(\mathbb Z[1/N]\), and the centres of \cite[{\S{}\S{}2.0.1--2.1.1, 3.0}]{M} are defined over \(\mathbb Z[1/N]\) by counting coordinates at nodes, hence are \(G_N\)-stable together with their successive strict transforms. With \(a_N\) the averaging operator for \(G_N\), \(P_k(N)=a_N e_k=e_k a_N\) is a self-transpose Chow idempotent that extends to the \(\mathbb Z[1/N]\)-model and specializes to the corresponding projector on the special fibre. In particular it factors on either side through the product of the individual odd projectors \((1-[-1]_h)/2\). These descriptions remain valid after specialization at \(p\nmid N\), including \(p=2\). The involution here is inversion on the curve.
+
+By \cite[{Theorem 1.2.1, \S{}\S{}1.3.4, 4.2.0}]{M}, the \(e_k\)-part of cohomology is concentrated in degree \(d=k+1\). Its restriction to \(V_k(N)\) injects, with image the parabolic part of \(H^1(Y(N),\mathrm{Sym}^k R^1\pi_*\mathbb Q)\) in Betti theory. The same description holds in \'etale theory. Taking \(G_N\)-invariants gives precisely level one. In particular \(P_N\) cuts out only \(H^D(X_N)\). By \cite[{\S{}\S{}4, 8}]{G2} and \cite[{\S{}\S{}1.3, 2.6, 3.3}]{DS} the regulator commutes with pullback, cup product and proper pushforward in the motivic gradings. Hence it commutes with the Chow correspondence action. In the exact sequence \cite[{(2.3.1)}]{DS} for real Deligne cohomology the term from \(H^{D+1}\) vanishes on \(P_N\). The remaining group is
+\[
+ \left(H^D(M_N,\mathbb C)/
+    ( \mathrm{Fil}^n H^D(M_N,\mathbb C)+H^D(M_N,\mathbb R(n)) )\right)^+, \tag{5}
+\]
+where the involution combines conjugation of the points and of the coefficients. This is the real quotient convention of \cite[{\S{}2.3}]{BC}. Hence a rational correspondence acting identically on the indicated Betti summand acts identically on its entire Deligne group.
+
+\begin{stmt}{Lemma 2.1}
+For any two full auxiliary levels there are rational correspondences between the projected varieties in both directions, inducing mutually inverse maps on their Betti realizations.
+\end{stmt}
+
+For a refinement \(L\) of \(N\) the morphism \(b:V_k(L)\to V_k(N)\) is a finite \'etale covering, the base change of the covering of modular curves with group \(H=\ker(G_L\to G_N)\). Indeed a marked elliptic curve at level \(N\) has trivial automorphism group, and its lifts form a torsor under \(H\). Use the Chow-motive morphisms over \(\mathbb Q\) given by \(P_k(L)\circ\overline\Gamma_b^t\circ P_k(N)\) and \(|H|^{-1}P_k(N)\circ\overline\Gamma_b\circ P_k(L)\), where \(\overline\Gamma_b\) is the graph closure. On either side the preimage of the open curve in the closed graph lies over the open curve on the other side. This follows from the extended map of compactified bases, since smooth elliptic curves stay smooth and precisely the cusps map to cusps. Restriction therefore computes these actions by ordinary pullback and normalized trace on the opens.
+
+On the local system the translation action is trivial, since translations act trivially on elliptic cohomology. The odd and permutation projectors give the symmetric power, with the signs from interchanging degree-one classes. Pullback carries the invariant parabolic part to invariants upstairs and trace carries it back. In fact pullback followed by normalized trace is the identity downstairs and the other composite upstairs is the \(H\)-average, hence the identity on \(G_L\)-invariants. These maps preserve parabolic cohomology by the description as image from compact supports. Injectivity of restriction proves the identities on the projected compact realizations. Passing through a common multiple and taking exterior products proves the lemma. We require these inverse identities only on realizations.
+
+\section{Localization and specialization of a correspondence}
+
+For a regular variety over a field we use
+\[
+          H_{\mathcal M}^i(X,\mathbb Q(b))=K_{2b-i}(X)_{\mathbb Q}^{(b)}
+\]
+with the superscript denoting Adams weight. Scholl \cite[{Theorem 1.1.6 and Proposition 1.3.6}]{S} proves that the integral subspace is functorial for rational Chow correspondences and is the intersection of the inverse images of the local integral subspaces. On a regular projective flat model the latter are the images from the model, in the same Adams weight. Each class is integral away from finitely many primes. Indeed a projective model is smooth after inverting finitely many primes and a \(K\)-class extends after inverting finitely many more by localization or passage to the limit. One can take its weight component there. For a projected motive one can work on the ambient variety and apply the projector.
+
+Fix \(p\) and a smooth projective scheme \(\mathcal X\) of relative dimension \(D\) over \(\mathbb Z_p\). Write \(X\) and \(X_0\) for its generic and special fibres. Put \(q=2n-D-1\). In our range \(q\ge2\). The obstruction to local integrality is the map
+\[
+ K_q(X)_{\mathbb Q}^{(n)}\ \xrightarrow{\ \partial\ }\ 
+ K_{q-1}(X_0)_{\mathbb Q}^{(n-1)}
+ = H_{\mathcal M}^{D}(X_0,\mathbb Q(n-1)). \tag{6}
+\]
+For a class over \(\mathbb Q\) first restrict to \(\mathbb Q_p\).
+
+Here are details of the weight and of the action on (6). Quillen localization and d\'evissage \cite[{\S{}7}]{Q}, or \cite[{pp. 271--272}]{G}, give the exact sequence from \(K_q(\mathcal X)\) to \(K_q(X)\) to \(K_{q-1}^{X_0}(\mathcal X)\simeq K_{q-1}(X_0)\). Adams operations commute with the connecting map to the group \textbf{with supports} \cite[{\S{}\S{}4.2--4.4 and proof of Theorem 8(ii)}]{So}. Under d\'evissage through the regular closed immersion, the operation \(\psi^a\) on that group corresponds to \(\theta^a(\mathcal O)\psi^a=a\psi^a\) on the fibre, since the conormal line is trivial \cite[{\S{}4.5, Lemma 2 and \S{}4.6, Theorem 3}]{So}. This gives exactly the shift by one. The finite rational Adams decomposition on these regular finite-dimensional schemes \cite[{\S{}\S{}4.4, 7.1 and Theorem 4(iv)}]{So} gives exactness on the stated pieces, so the kernel is the image required by \cite{S}.
+
+\begin{stmt}{Lemma 3.1}
+For \(\gamma\in \mathrm{CH}^D(X\times X)_{\mathbb Q}\),
+\[
+              \partial(\gamma_*x)=(\mathrm{sp}\,\gamma)_*\,\partial x. \tag{7}
+\]
+Specialization means closing a cycle over the valuation ring and taking its special fibre with multiplicities \cite[{\S{}4.4}]{F}.
+\end{stmt}
+
+It suffices to use an integral cycle \(Z\) representing a term of \(\gamma\). On the regular relative square take \(u=[\mathcal O_{\overline Z}]\in K_0(\mathcal X\times_{\mathbb Z_p}\mathcal X)\). A finite locally free resolution exists by regularity and projectivity. The closure is flat over the discrete valuation ring, by torsion freeness. Consequently the restrictions of \(u\) are the structure sheaf classes of \(Z\) and of the scheme-theoretic special fibre of its closure, without higher Tor terms.
+
+On the full \(K\)-groups use the operation
+\[
+       x\longmapsto \mathrm{pr}_{2!}\big(u\,\mathrm{pr}_1^*x\big)
+\]
+on each fibre, with \(!\) denoting derived projective pushforward in coherent \(K\)-theory and \(u\) restricted as appropriate. This commutes with localization before taking weights. Flat pullback respects the support subcategory. Tensoring with each vector bundle of the resolution acts on the localization sequence and on the subcategory by its restriction under d\'evissage. Projective pushforward respects support, commutes with restriction to the open and, on sheaves pushed from the special fibre, agrees by composition with pushforward on that fibre. These are the naturality maps of the localization sequence \cite[{\S{}7}]{Q}, \cite[{\S{}\S{}2.5.3--2.5.4}]{G}, \cite[{proof of Theorem 8(ii)}]{So}.
+
+To extract the operation of a Chow correspondence, on each smooth fibre use the rational \(\gamma\)-filtration, writing \(\operatorname{gr}^b_\gamma\) for its graded groups. The two restrictions of \(u\) have filtration at least \(D\), and their degree \(D\) terms are \([Z]\) and \(\mathrm{sp}[Z]\), respectively \cite[{Theorem 8.2, pp. 274--275}]{GS}, \cite[{Theorem 40}]{G}. In the second assertion, d\'evissage counts generic lengths of the top components. By Riemann--Roch, \(\mathrm{pr}_{2!}\) lowers the filtration by at most \(D\), and on the graded groups gives motivic pushforward \cite[{Theorem 7}]{So}, \cite[{\S{}\S{}1.3.1--2}]{S}. Thus on an argument of pure weight \(b\) the weight \(b\) component of this operation is precisely the cycle action. Explicitly, the pullback has weight \(b\), and multiplication lands in filtration \(b+D\). Modulo filtration \(b+D+1\) the only multiplier is the codimension \(D\) cycle. The graded pushforward lands in degree \(b\) and higher terms, including positive Todd degrees, have weight at least \(b+1\). Taking weight \(n-1\) after the boundary therefore keeps just the weight \(n\) component before it. Indeed, writing \(\Phi,\Phi_0\) for the two full operations and \(\pi^b\) for projection to weight \(b\), we have
+\[
+ \partial(Z_* x)=\partial\pi^n\Phi(x)=\pi^{n-1}\partial\Phi(x)
+ =\pi^{n-1}\Phi_0(\partial x)=(\mathrm{sp}[Z])_*\partial x.
+\]
+This proves (7).
+
+In particular (7) can be applied successively to any word in operators. Exterior products with identities specialize factorwise by flatness (even on disconnected \(p\)-adic fibres, since the identity factor is smooth, preserving flatness and reducedness of the generic fibre), and composing with extending automorphisms before or after specialization gives the same cycle. The Chow-correspondence action on motivic cohomology over \(\mathbb F_p\) respects composition by the same formalism \cite[{\S{}1.3}]{S}. These observations suffice for all the operator calculations below.
+
+\section{Frobenius on the obstruction}
+
+Let \(A\) be smooth projective over \(\mathbb F_p\), and \(\varphi\) its absolute Frobenius. On every \(K_r(A)_{\mathbb Q}^{(b)}\) one has
+\[
+                       \varphi^*=p^b. \tag{8}
+\]
+This is \cite[{\S{}8.1, Proposition 8}]{So}, which identifies \(\varphi^*\) with \(\psi^p\) on a regular scheme. In (6) we have \(r=2n-D-2\) and \(b=n-1\), so \(2b-r=D\). In particular one must use the Frobenius of the whole special fibre and the twist after taking the boundary.
+
+We give also a cycle verification. The cubical comparison \cite[{Lemma 2.2(i) and Theorems 3.1, 4.7}]{L} identifies \(K_r(A)_{\mathbb Q}^{(b)}\) with \(\mathrm{CH}^b(A,r)_{\mathbb Q}\), compatibly with flat pullback (reducing the infinite-field step in \cite[{Theorem 2.7}]{L} to the algebraic closure by transfer and Galois averaging over finite extensions). In the cycle map to relative \(K\)-theory this compatibility comes from flat pullback of the structure sheaves with supports and pullback of the cube of faces. We use the affine cube with faces at \(0,1\). A cycle is admissible when its restriction to every face has codimension at least \(b\) in that face, including the \(A\) factor. On the full product \(A\times\mathbb A^r\) the absolute Frobenius is flat by Kunz's theorem \cite{Ku} and multiplies each such cycle by \(p^b\). Indeed the underlying topological map is the identity and the pullback of the ideal at the generic point of a codimension \(b\) subvariety is generated by the \(p\)-th powers of a regular system of \(b\) parameters. Its quotient has length \(p^b\).
+
+To remove Frobenius on the cube, use the pullback \(h_r\) under the map which fixes \(A\) and sends
+\[
+           (t_1,\ldots,t_r,u)\longmapsto
+            ( (1-u)t_i+u t_i^p )_{1\le i\le r}.
+\]
+With \(u\) retained on the target this is quasi-finite. For each value of \(u\) each coordinate polynomial is nonconstant. It is flat by miracle flatness \cite[{Theorem 23.1}]{Ma} between smooth equidimensional spaces with zero-dimensional fibres. Indeed, at closed points the parameters from the target form a system of parameters and hence a regular sequence in the Cohen--Macaulay source. Flatness at the remaining points follows by localization. For \(r>0\) this quasi-finite family is not finite, since a finite flat map would have locally constant degree and the degree drops from \(p^r\) to one at zero. Forgetting \(u\) is flat of relative dimension one. This is enough for flat cycle pullback \cite[{\S{}1.6}]{F}.
+
+Each face obtained by fixing some \(t_i\) maps to the corresponding face since \(\epsilon^p=\epsilon\) for \(\epsilon=0,1\). On the free variables one has the same flat map. If \(u\) is fixed as well one has the identity or the flat coordinate Frobenius. Codimension on every face is therefore correct. The face formulas, including multiplicities, are
+\[
+ \partial_i^\epsilon h_r=h_{r-1}\partial_i^\epsilon\ (i\le r),\qquad
+ \partial_{r+1}^0 h_r=1,\qquad \partial_{r+1}^1h_r=\Phi_r^*,
+\]
+where \(\Phi_r\) raises only the cube coordinates to \(p\). Indeed for an integral admissible cycle the target face parameter \(s_i-\epsilon\) is regular on its structure sheaf if it meets that face. In characteristic \(p\) its pullback factors as \((t_i-\epsilon)\bigl((1-u)+u(t_i-\epsilon)^{p-1}\bigr)\), so \(t_i-\epsilon\) is regular on the flat pullback as well. Cutting by \(t_i-\epsilon\) gives the scheme pullback of the face intersection along the restricted flat map. At an endpoint of the homotopy use flatness of the map retaining \(u\) applied to the product of the cycle with the parameter line. These are intersections by Cartier divisors, with the usual generic lengths \cite[{\S{}1.5, Proposition 3}]{F}. This argument also applies if a face intersection is empty.
+
+A cycle pulled back by omission of a variable still omits that variable after applying \(h_r\). Thus modulo degenerate cycles, with \(d=\sum_i(-1)^{i-1}(\partial_i^1-\partial_i^0)\), the maps \(H_r=(-1)^r h_r\) satisfy
+\[
+                d H_r+H_{r-1}d=\Phi_r^*-1.
+\]
+The first \(r\) pairs of faces cancel with \(H_{r-1}d\), and the last pair contributes with sign \((-1)^r(-1)^r=+1\).
+
+In the normalization of \cite[{\S{}3}]{L} a cycle representing a homology class has all face restrictions zero. For such a cycle \(z\), subtract from \(h_r z\) the pullback of \(\Phi_r^*z\) along the projection forgetting \(u\). Only the last zero face survives, with value \(z-\Phi_r^*z\). Hence the same identity on homology follows directly in that normalization. Factoring total Frobenius as the product of the two commuting coordinate maps proves (8).
+
+\section{The cycle of isogenies in characteristic \texorpdfstring{$p$}{p}}
+
+Fix one factor, write \(W=W_k(N)\), \(P=P_k(N)\) and \(d=k+1\), and take \(p\nmid N\). By \cite[{\S{}\S{}2--3 and 4.2.1}]{M} we have a smooth projective model over \(\mathbb Z_p\), with all automorphisms used in \(P\). Indeed the sum of the full-level torsion sections meets every component of each N\'eron \(N\)-gon in positive degree and gives a relatively ample divisor \cite[{II.1.20, IV.2}]{DR}, so the universal polygon family is projective over \(\mathbb Z[1/N]\), and the resolution uses successive blowups of intrinsic \(G_N\)-stable strata. Write \(W_0\) for the special fibre, and use \(P\) also for the specialized projector. Denote by \(\varphi\) the Frobenius of \(W_0\).
+
+Over the open base take triples \((E,\alpha,C)\) of an elliptic curve, a full marking and a cyclic subgroup of order \(p\). Map the \(k\)-th power of the source to the product by using the identity and the quotient isogeny, with the induced marking on the quotient. Take the pushforward of the fundamental cycle, its closure in the compact product over the generic field, and apply \(P\) on both sides. Denote the resulting correspondence by \(T\). Our ordered graph acts in the direction of pushforward, so this is the projected transpose of the operator in \cite[{\S{}\S{}4.0.1--4.1.3}]{M}. The sum of the two Frobenius graphs below is symmetric.
+
+\begin{stmt}{Lemma 5.1}
+In the Chow group of the special square,
+\[
+       \mathrm{sp}(T)=P(\Gamma_\varphi+\Gamma_\varphi^t)P+C, \tag{9}
+\]
+where \(C=PCP\) is represented by a projected cycle over pairs of cusps.
+\end{stmt}
+
+\subsection{The support before compactification}
+
+Use the compactified modular correspondence of \cite[{IV.6.7 and V.1.6--1.18}]{DR}, with flatness on the smooth elliptic locus and the added prime-to-\(p\) level given by \cite[{V.1.12, V.1.14.1}]{DR}. The two projections to the compactified curve classify the source and the quotient with contraction to the required polygons. A polygon maps on both sides to a cusp, while the quotient of a smooth elliptic curve is smooth. The image in the square of modular curves is closed by properness. The closure defining specialization lies above that image, since this holds generically. Over the smooth elliptic locus the space of isogenies is finite flat over the source base and the source power is smooth over that space. Its map into the product of open powers is proper there, by finiteness over the first power and separatedness. The family is flat over the valuation ring. Specialization on this locus is thus computed by proper pushforward from its special fibre \cite[{\S{}4.4}]{F}.
+
+More explicitly, over \(Y=Y(N)_{\mathbb F_p}\), \cite[{V.1.15--1.18, pp. 242--245}]{DR} gives a reduced curve made of two copies of \(Y\) meeting at supersingular points, with the marking convention below. The two parametrizations are
+\[
+ (E,\alpha)\longmapsto
+ \big(E\xrightarrow{\ F_E\ } E^{(p)}\big),\qquad
+ (E,\alpha)\longmapsto
+ \big(E^{(p)}\xrightarrow{\ V_E\ } E\big).
+\]
+On the first the new marking is \(F_E\alpha\). On the second the source marking is \(F_E\alpha\) and the resulting target marking is \(p\alpha\), since \(V_E F_E=[p]\). Each generic multiplicity is one. At a geometric supersingular point there is a unique rank \(p\) subgroup, as in the proof of \cite[{V.1.16}]{DR}. The preimage in the source power there has dimension \(k<d\), so no additional dimension \(d\) term arises. The first component gives the graph of the absolute Frobenius on the open power, including the base.
+
+\subsection{The reverse component}
+
+Suppress the scalar change of marking on the second output for now. Over \(Y\) put \(B=\mathcal E^k\), \(A=(\mathcal E^{(p)})^k\) and denote the relative maps by \(F_E^k,V_E^k\). In the relative product \(A\times_Y B\) we have
+\[
+ p^k [\Gamma_{V_E^k}]=(F_E^k,[p]^k)_*[B]
+       =(1\times [p]^k)_*(F_E^k,1)_*[B]. \tag{10}
+\]
+Here \([p]^k\) means simultaneous multiplication on the \(k\) curves. The first identity is the finite flat degree \(p^k\) of \(B\to A\) over the \textbf{fixed parameter} \(Y\). It contains no factor for Frobenius of the base.
+
+In this relative product project to the odd part of each output curve. Multiplication by \(p\) on one output has pullback \(p\) there. Indeed \cite[{Theorem 3.1 and Corollary 3.2}]{DM} on an elliptic scheme gives the three relative projectors with eigenvalues \(1,a,a^2\) for pullback by \([a]\). Substituting \(a=-1\) identifies the middle projector. The result applies component by component over the smooth quasi-projective base \(Y\), with any other factors retained by exterior product, or by \cite[{Corollary 2.21}]{DM}. Pushforward also acts by \(p\), since its composite with pullback is \(p^2\) and multiplication commutes with inversion. Writing \(o\) for the output odd projection, (10) now says \(p^k o[\Gamma_{V_E^k}]=p^k o(F_E^k,1)_*[B]\). We may cancel \(p^k\). Under the inclusion over the reverse Frobenius graph of the base this is the transposed graph on the open total space. Restoring \(p\alpha\) composes with an element of \(G_N\), which disappears under the level average. The projector \(P\) absorbs the odd projectors.
+
+Crucially, (10) and the multiplication identities are equalities of cycles modulo rational equivalence \textbf{over the specified base graph}. For precision, take in the special base square the union of the two closed graphs just used, their marking translates and the special image of the compactified correspondence and its marking translates. Pull back this closed set to \(W_0\times W_0\). The unprojected cycles under consideration and all translates have support there. On its open part over \(Y\times Y\) the pushforward from the isogeny family computes the specialized cycle even before passing to Chow groups, by proper pushforward of intersection with the principal divisor \(p=0\) \cite[{\S{}1.7}]{F}. The relative products used for the two components map to this open part by closed immersions. The preceding rational equivalences push forward there. Chow localization on this closed set represents the difference by a cycle over the complement, which lies over cusp pairs. Applying the projectors again proves (9). Localization just on the unrestricted open square would have allowed one-sided cusp terms.
+
+\section{The cusp error and the Chow congruence}
+
+\begin{stmt}{Lemma 6.1}
+The correspondence \(C\) in (9) has square zero in \(\mathrm{CH}^d(W_0\times W_0)_{\mathbb Q}\) and is zero on cohomology.
+\end{stmt}
+
+We explain the geometric property of the cusp fibres used here. After finite extension of the residue field each reduced fibre has a finite stratification by split tori, allowing a point as a torus. Indeed split the cusps, polygons and branches. Stratify the original product of polygons by recording in each position either a node or the smooth part of a component. A stratum with \(r\) nodes is a copy of \(\mathbb G_m^{k-r}\). Over this stratum the resolution is the product with the resolved inverse image of the deepest point in the local model
+\[
+                x_1 y_1=\cdots=x_r y_r=t .
+\]
+Here \(t\) is the cusp parameter on the base curve. For \(r=0,1\) there is no modification. To see the product assertion, restrict each of the other \(k-r\) positions to the smooth locus of the family. The centres of \cite[{\S{}3.0}]{M} on this open are pulled back from the \(r\) selected positions. The initial centres requiring more than \(r\) nodes are empty there. Blowup and strict transform commute with this smooth base change and with completion, and the fibre over a closed point is unchanged by completion, so over the prescribed nodes only the inverse image of a point in the \(r\)-fold resolution remains to be described. The split polygon has the indicated completed equations by the Tate curve description \cite[{VII.2.4}]{DR}, \cite[{proof of Theorem 3.1.0}]{M}.
+
+For \(r\ge2\) use the algebraic affine model with these equations before completion. Its invariant centres have precisely the prescribed completions. It is toric. Concretely its dense torus has coordinates \(t,x_1,\ldots,x_r\) and \(y_i=t/x_i\). The centres are unions of coordinate strata. In the first blowup chart with distinguished \(x_1\), write \(x_i=x_1 X_i,\ y_i=x_1 Y_i\) for \(i>1\). Then \(y_1=x_1 X_iY_i\) and the remaining equations equate the \(X_iY_i\). The other charts result by interchanging coordinates. This gives the inductive charts of \cite[{Propositions 2.0.2 and 2.1.1}]{M}, with invariant centres and monomial transition maps. The resolved model is smooth with the original dense split torus and extended torus action. Its invariant fibre over the deepest point is a union of torus orbits. Equivalently in the final affine charts each orbit is specified by the vanishing coordinates, with the other coordinates freely nonzero. Orbit closures and then the original filtration by numbers of nodes give the asserted stratification.
+
+The Chow groups of a split torus vanish below its dimension by localization from affine space and homotopy invariance. On the product of two cusp fibres use the product stratification. On each stratum the only generator needed is its fundamental class. Successive localization lifts these generators by their closures, which are products of the two closures. This proves generation by exterior products even for the singular fibres. Nilpotents on the fibres do not change cycle groups.
+
+It follows that \(C\) after extension is a sum of terms
+\[
+                    P_*[U]\times P_*[V],\qquad
+                  \mathrm{codim}(U)+\mathrm{codim}(V)=d,
+\]
+using self-transposition. For \(\lambda\) a prime different from \(p\), smooth proper base change identifies the projected geometric \(\lambda\)-adic cohomology with the parabolic space in degree \(d\). Every cycle of codimension \(c\) has class in degree \(2c\). Since \(d\) is odd, both displayed factors have zero class. For composition of two decomposable correspondences the middle two factors intersect and are pushed to a point. This gives zero unless their codimensions add to \(d\), and in that case gives the degree of their intersection. In this case \(\deg(P_*[V]\cdot P_*[U'])=0\) (summed componentwise over connected components) by compatibility with products and trace, since already the class of the first factor lies in \(P_*H^{2\mathrm{codim}(V)}=0\) (suppressing twists). Thus every such composite vanishes as a Chow correspondence. Restriction to a finite extension is injective with rational coefficients by pullback followed by trace. This proves the lemma.
+
+\textbf{Centrality.} In the absolute Chow ring of correspondences on \(W_0\) one has for every degree-zero correspondence \(\gamma\) over \(\mathbb F_p\)
+\[
+ \Gamma_\varphi^t\circ\Gamma_\varphi
+   =p^d\Delta=\Gamma_\varphi\circ\Gamma_\varphi^t,\qquad
+ \Gamma_\varphi\circ\gamma\circ\Gamma_\varphi^t
+   =(\varphi\times\varphi)_*\gamma=p^d\gamma. \tag{11}
+\]
+Indeed \(\varphi\) is finite flat radicial of degree \(p^d\). The two graph compositions use respectively the fibre product supported on the diagonal with generic length \(p^d\), and pushforward of the diagonal with degree \(p^d\). In the other identity the graph operations give pushforward in the two coordinates. Absolute Frobenius of a dimension \(d\) integral cycle over \(\mathbb F_p\) has degree \(p^d\) on its function field. This uses that the cycles are over the prime field. Cancelling gives centrality.
+
+Use \(P\) as the unit on the summand and write \(F=P\Gamma_\varphi^t P\) for pullback. We have proved the congruence
+\[
+              \mathrm{sp}(T)=F+p^d F^{-1}+C,\qquad
+                    FC=CF,\qquad C^2=0 . \tag{12}
+\]
+It is essential that the last equality holds modulo rational equivalence.
+
+\section{Removing the finite obstructions}
+
+Fix \(p\nmid N\) and let \(T_i\) denote the operator of \S{}5 on the \(i\)-th factor, tensored with the projectors on the other factors. These commute. Define a polynomial by introducing two formal roots per factor,
+\[
+ U_i^2-t_i U_i+p^{d_i}=0,\qquad
+ R_p(t_1,\ldots,t_s)=
+    \prod_{(\alpha_i)} (p^{n-1}-\alpha_1\cdots\alpha_s), \tag{13}
+\]
+where the \(2^s\) terms choose one root per factor with multiplicity. Separate symmetry gives integer coefficients in the \(t_i\). Write \(R=R_p(T_1,\ldots,T_s)\), taking the unit to be \(P_N\).
+
+\textbf{Boundary action.} On the projected special product extend \(F_i,C_i\) from (12) in the same fashion. All these operators commute. In the polynomial identity defining (13) substitute \(t_i=F_i+p^{d_i}F_i^{-1}\). The quadratic becomes \((U_i-F_i)(U_i-p^{d_i}F_i^{-1})\). Choosing the first root throughout gives the factor \(p^{n-1}-\prod_i F_i\). The external product of the Frobenius graphs gives absolute Frobenius of the product over \(\mathbb F_p\). Thus this factor vanishes on the projected group on the right of (6) by (8). By (12), replacing these \(t_i\) by the actual specializations adds only terms in the ideal generated by the \(C_i\) in the commutative operator algebra. Its \((s+1)\)-st power is zero since every monomial of that degree repeats an index. Applying (7) to the factors gives
+\[
+                   \partial(R^{s+1} x)=0 \qquad (P_N x=x). \tag{14}
+\]
+
+\textbf{Betti action.} On the \(i\)-th projected Betti space the eigenvalues of \(T_i\) are of the form \(\alpha+p^{d_i}/\alpha\) with both summands of absolute value \(p^{d_i/2}\) under every complex embedding. One can use the level-one Hecke description \cite[{\S{}4}]{M}, \cite[{Theorem 8.2}]{D}. Alternatively, compare in geometric \'etale cohomology using smooth proper base change and specialization of cycle classes \cite[{\S{}4.4, pp. 165--166}]{F}. Lemma 6.1 kills \(C_i\) on cohomology and purity \cite[{Theorem 1.6}]{D} applies to \(F_i\) in degree \(d_i\). This also shows directly that our transpose convention does not affect the assertion.
+
+Triangularize on each separate factor after extension of scalars. Every root product relevant to the diagonal of \(R\) has absolute value \(p^{D/2}\). Thus \(2(n-1)>D\) makes \(R\) invertible on the tensor product. Let \(B=R^{s+1}\) and let \(h(z)\) be the characteristic polynomial of its action on \(H^D(M_N,\mathbb Q)\). In particular \(h(0)\ne0\). The rational correspondence
+\[
+                A_p=P_N-h(B)/h(0) \tag{15}
+\]
+is a polynomial in \(B\) without constant term on the summand. It acts as the identity on Betti cohomology by Cayley--Hamilton, and so preserves the full regulator by (5). It kills the boundary by (14), even if the group receiving that boundary is infinite-dimensional. If the Betti space is zero, \(h=1\) and the same conclusions hold.
+
+\textbf{All primes.} If the chosen prime divides the auxiliary level, use Lemma 2.1 to pass to a level \(M\ge3\) prime to \(p\), apply (15) there, and return by the inverse on realizations. The result is integral at \(p\) by (6) and Scholl functoriality on the return map. The full composite still preserves the regulator. All correspondences used are defined over \(\mathbb Q\). At every other prime at which the argument was integral it remains so throughout, even at primes of bad reduction of an intermediate model, by \cite[{Theorem 1.1.6(i)}]{S}. The same procedure works starting with distinct auxiliary levels.
+
+Apply the construction in succession to the finite set of exceptions for a given class. The final class is integral by \cite[{Proposition 1.3.6}]{S} and has exactly the prescribed regulator. This proves (2), the reverse inclusion being immediate. Extension of scalars and projection preserve the equality of the images. A projection on realizations can be applied after this argument, with no choice of a lift as a Chow idempotent. This proves Theorem A.
+
+\section{The Rankin product and its rational structure}
+
+We may interchange the forms and assume \(k\le l\). At level one both parameters are positive and even, by the action of \(-I\) and the absence of weight-two cusp forms. In (3) one has
+\[
+        2(n-1)-D=m,\qquad n-(D/2+1)=m/2>0. \tag{16}
+\]
+The four local roots of the motivically normalized tensor product at a prime \(p\) have absolute value \(p^{D/2}\) by \cite[{Theorem 8.2}]{D}. Thus \(L(f\otimes g,n)\) is absolutely convergent and nonzero in every embedding. For \(f=g\) we have \(j<k\) and \(n\ge k+3>k+2\). The pole of the self-convolution in \cite[{Remark 5.4}]{BC} does not intervene. The completed function has archimedean factors \(\Gamma_{\mathbb C}(z)\Gamma_{\mathbb C}(z-k-1)\), with \(\Gamma_{\mathbb C}(z)=(2\pi)^{-z}\Gamma(z)\), and reflection \(z\mapsto D+1-z\) \cite[{(5.7)}]{BC}. At \(z=j+1\) precisely the second factor has a pole, of order one. Therefore the finite \(L\)-function has a simple zero there.
+
+In the tensor realization \(H(f)\otimes H(g)\) the four Hodge types, counted with multiplicity, have first indices \(0,k+1,l+1,D\). Since \(n\ge l+2\), the filtration in (5) has dimension one over the coefficient field. The Betti space with the required sign has dimension two, since each form has one dimension of either sign. This gives Deligne rank one as in \cite[{(2.5)}]{BC}. Write \(t\) for the generator of \(B_{D,n}\) in \cite[{(2.6)}]{BC}. For the test form \(\Omega_{f,g}=\omega_f\otimes\overline{\omega_g}\) with the normalization of \cite[{(2.4)}]{BC}, Lemmas 2.1--2.2 there and the discussion of (7.10) give
+\[
+             \langle t,\Omega_{f,g}\rangle
+                  \ \in\ E^\times (2\pi i)^m. \tag{17}
+\]
+The nebentypus conductors are one, the Gauss sums are one and the coefficient conjugate forms are the same forms. The pairing in (17) is nonzero in every embedding, so it detects the entire projected regulator. The projector onto the indicated realization can be taken inside \(P_N\) by \cite[{\S{}4.2.0}]{M}. Indeed the invariant cusp forms are the level-one forms themselves. Distinct level-one eigensystems separate by the Hecke operators, and the corresponding projectors on this realization are algebraic with coefficients in \(E\) for the specified pair. Equivalently one can test directly by \(\Omega_{f,g}\), which lies in the corresponding dual summand. Each differential is invariant under all changes of marking by level-one modularity, is translation invariant and transforms under inversion and permutation by the required character. Thus averaging the class by \(P_N\) leaves this pairing unchanged, and on \(P_N\)-invariant classes the projection \(\mathrm{pr}_{f,g}\) of \cite{BC} (via Scholl's homological Hecke projector) agrees with our level-one realization projection since both are detected by \(\langle\cdot,\Omega_{f,g}\rangle\) \cite[{Lemma 2.1}]{BC}.
+
+\begin{proof}[Proof of Theorem B using the rational theorem]
+Take a full auxiliary level \(N\ge5\). In \cite[{Theorem 10.1}]{BC} the extra restrictions on the pair and level are imposed only for \(j=k=l\). The case (3) is outside that boundary. Since both primitive levels are one, every prime of \(N\) is an auxiliary prime. By \cite[{Remark 10.3(1)}]{BC} the needed factor is
+\[
+                   R_{f,g,N}(j+1)=\prod_{p\mid N}(1-p^m)\ne0 .
+\]
+In particular the small positive value \(m=2\) causes no exception. The theorem supplies a rational compact class with projected regulator generating (4). Apply \(P_N\), then Theorem A using (16), and finally project on the realization. This gives an integral rational class with the same projected regulator. The equivalence with the de Rham formulation is \cite[{Corollary 10.2}]{BC}. For any other auxiliary level, use the pullback and normalized trace of \S{}2. On level-one forms these identify the classes of the normalized differentials and the Betti structures. Any change of trace normalization in the duality pairing is a nonzero rational factor. This proves the theorem.
+\end{proof}
+
+For completeness we give in \S{}\S{}9--10 a completely independent, self-contained proof of Theorem B using a simultaneous level-one test divisor (valid directly for any full level \(N\ge3\); we write \(N\ge5\) below for concreteness). In particular this checks the rational input independently of \cite[{Theorem 10.1}]{BC} and bypasses both the non-split cusp-tensor identification on \cite[{p. 18}]{BC} and \cite[{Proposition 8.1(2)}]{BC}. This also exhibits one class at fixed \((k,l,j)\) whose pairings work simultaneously for every eigenform pair.
+
+\section{A simultaneous class and the cusp correction}
+
+Fix a full level \(N\ge5\). Write \(a=k-j\), \(b=l-j\), \(r=k+l-j\), \(m=a+b\). On \(V_m(N)\) take the weight \(m\) Eisenstein symbol of
+\[
+                 \beta=N^2[0]-\sum_{v\in(\mathbb Z/N)^2}[v] .
+\]
+This rational input is allowed by \cite[{Definition 3.1}]{BC}, since \(m>0\). It has degree zero as well. In the diagram of \cite[{Definition 4.1}]{BC}, forget the middle \(j\) entries of the \(r\)-fold power by \(\rho\), duplicate these entries by \(\Delta\), then include over the diagonal of the base by \(\iota\). Use the open class
+\[
+        \Xi=\iota_*\Delta_*\rho^*\mathrm{Eis}^m(\beta)
+          \in H_{\mathcal M}^{D+1}(V_k(N)\times V_l(N),\mathbb Q(n)).
+\]
+The symbol starts in degree \(m+1\) and twist \(m+1\). The two embeddings have total codimension \(j+1\), so \((m+1)+2(j+1)=D+1\) and \((m+1)+(j+1)=n\).
+
+Let \(U_h\) be the \(h\)-fold power of the identity component of the N\'eron model over \(X(N)\), \(Z_h=U_h\setminus V_h(N)\) and \(U=(U_k\times U_l)\setminus(Z_k\times Z_l)\). Use \(e'_h\) for the odd and permutation projector without translations. The morphism from \(V_{k+l}(N)\) over the diagonal to \(U\) is a closed immersion. Indeed the closed locus of equal base points in \(U\) lies over the common open base. Thus the same pushforward constructs a class on \(U\). Project by \(e'_k,e'_l\) and average \textbf{independently} under both changes of marking. These operations preserve \(U\). They do not change the test pairing by \S{}8. They need not preserve the diagonal itself.
+
+Localization for the smooth codimension-two complement gives a single obstruction to extension to \(U_k\times U_l\) in the corresponding projected part of
+\[
+          H_{\mathcal M}^{k+l}(Z_k\times Z_l,\mathbb Q(k+l-j)). \tag{18}
+\]
+Indeed the boundary adds one to degree and purity subtracts four from degree and two from twist, giving \((D+2-4,n-2)=(k+l,k+l-j)\).
+
+Here is a computation which keeps track of the field of definition. After splitting the finite cusp schemes each component is a product of \(k+l\) copies of \(\mathbb G_m\). Inversion in every coordinate selects the product of the degree-one torus classes, shifting degree and twist each by \(k+l\) \cite[{Lemma 1.3.1}]{M}, or directly by the fundamental theorem for Laurent polynomials in \(K\)-theory. Permutations act with their signs. The remaining coefficient on each component is \(H^0_{\mathcal M}(\mathrm{Spec}\,K,\mathbb Q(-j))\) for the splitting field \(K\). This vanishes for \(j>0\), and is \(\mathbb Q\) for \(j=0\). Restriction to \(K\) is injective over rational coefficients by transfer.
+
+For \(j=0\) the two separate marking groups act transitively on their respective geometric cusp sets \cite[{\S{}3.1}]{BC}. On the split identity torus an isomorphism can change the parameter by inversion. Such a change in all \(h\) positions contributes \((-1)^h=1\) for \(h=k,l\). Thus the doubly invariant part of (18) has dimension at most one. This argument uses only the commutative exterior-product localization square on \cite[{p. 18}]{BC} (not the general tensor identification marked there or \cite[{Proposition 8.1(2)}]{BC}), avoiding any claim that all divisors on a product of nonsplit cusp schemes are tensors of rational divisors.
+
+There is a rational generator on each side. For \(h=k,l\) the residue of \(\mathrm{Eis}^h([0])\) at \(Z_h\), with the sign projection, is a nonzero constant vector \(c_h\). Indeed the section of the residue map and the horospherical formula in \cite[{\S{}3.1}]{BC} give the constant Bernoulli value \(B_{h+2}(0)\ne0\), up to the fixed nonzero normalization of residue. The identification of the residue with the boundary at the identity tori is the one used in \cite[{\S{}8}]{BC}, via \cite[{\S{}\S{}1.3.2--3, 3.1}]{M}. Both parameters are positive and even. Hence \(c_k\boxtimes c_l\) is a nonzero rational generator, as is clear after splitting. By exterior product compatibility of localization the Gysin image along
+\[
+                  Z_k\times V_l(N)\hookrightarrow U
+\]
+of \(c_k\boxtimes\mathrm{Eis}^l([0])\) has residue \(\pm c_k\boxtimes c_l\) in (18). This is the boundary diagram preceding \cite[{Definition 8.2}]{BC}. Indeed the pair on this divisor is \(Z_k\times U_l\) with closed part \(Z_k\times Z_l\), and proper pushforward maps its localization sequence to that of the ambient pair. Subtract the rational multiple matching the actual residue. The correction restricts to zero on the open product. Only linearity and the one-factor residue computation are used.
+
+We now have a lift on \(U_k\times U_l\), which we can again project and average. By \cite[{Proposition 9.1 and Lemma 9.2}]{BC} restriction from the compact product, on \(e_k,e_l\), is an isomorphism to these \(e'_k,e'_l\) parts. The map respects the level actions. It therefore gives a compact rational class \(\xi\) on the summand (1). By \cite[{(7.10) and the argument of Proposition 9.4}]{BC} its regulator pairing equals that of \(\Xi\). Indeed these cusp differentials give compatible tests under restriction and the correction has disappeared there.
+
+\section{The level-one integral}
+
+We keep the notation of \S{}9 and put \(w=l-k=b-a\). Write \(\tau=x+iy\) and
+\[
+ E_w(\tau,u)=\sum_{(c,d)\ne(0,0)}
+        (c\tau+d)^{-w}|c\tau+d|^{-2u},\qquad
+ G_w(\tau,u)=\pi^{-u}\Gamma(u+w)y^u E_w(\tau,u).
+\]
+The sum is over integer pairs. At \(u=a+1\) the total denominator exponent is \(m+2>2\).
+
+The finite Fourier transform of \(\beta\), in any marking \(h\), is
+\[
+  \sum_v\beta(h^{-1}v)\exp(2\pi i(cv_1+dv_2)/N)
+       =N^2(1-\mathbf{1}_{N\mid c,\ N\mid d}).
+\]
+Deleting the simultaneous multiples of \(N\) from the sum therefore gives the kernel of \cite[{\S{}3.3}]{BC} in the form
+\[
+ E_\beta^{b+1,a+1}(\tau,h)=N^2(1-N^{-m-2})E_w(\tau,a+1). \tag{19}
+\]
+There is no condition on the central characters in this computation. The factors in the denominator on the left are \((c\tau+d)^{b+1}(c\bar\tau+d)^{a+1}\).
+
+Let \(\sim\) mean equality up to a nonzero rational factor independent of the embeddings. The regulator integral \cite[{Lemma 7.3, (7.11)}]{BC} is for arbitrary input when \(m>0\). On pulling back the test form, the two base differentials eliminate every additional base differential. The \(j\) repeated variables already carry both differentials. On the remaining variables only the term with \(a\) conjugated fibre differentials in the Eisenstein form survives, with coefficient up to sign \(a!b!/m!\) from the alternating average. The test form contributes \((2\pi i)^D\), the current normalization \((2\pi i)^{-r-1}\), the symbol a rational multiple of \(iy/(2\pi i)\), the fibre integrations \((-2iy)^r\), and \(d\tau\wedge d\bar\tau=-2i\,dx\wedge dy\). These are exactly the factors in the calculation following \cite[{Lemma 7.5}]{BC}. By (19) all components give equal contributions. The degree from the modular domains is the number of components times the index of the image of \(\Gamma(N)\) in \(\mathrm{PSL}_2(\mathbb Z)\), a positive integer. Since \(D-r-2=j\) and \(i^{j+r+2}=i^D=\pm1\), we obtain, with \(\mathcal F\) a level-one fundamental domain,
+\[
+ \langle r_{\mathcal D}\xi,\Omega_{f,g}\rangle
+ \sim \pi^j \int_{\mathcal F}
+     f(\tau)\overline{g(\tau)}\,y^{r+1} E_w(\tau,a+1)\,dx\,dy . \tag{20}
+\]
+
+\subsection{Unfolding and reflection}
+
+For \(\mathrm{Re}(u)\) sufficiently large put \(z=u+l+1\). The level-one Rankin identity \cite[{Theorem 5.3}]{BC} reads
+\[
+ I(u):=\int_{\mathcal F} f\bar g\,y^l G_w(\tau,u)\,dx\,dy
+  =2\pi^{-u}\Gamma(u+w)(4\pi)^{-z}\Gamma(z)L(f\otimes g,z)
+  =2^{-k}\pi^{l-k}\Lambda(f\otimes g,z). \tag{21}
+\]
+Indeed separating the content of \((c,d)\) gives \(2\zeta(2u+w)\) times the primitive sum modulo sign. Unfolding to the strip pairs equal Fourier indices with Mellin integral \((4\pi h)^{-z}\Gamma(z)\) for index \(h\). Multiplication of the diagonal Dirichlet series by \(\zeta(2z-D)=\zeta(2u+w)\) gives the full tensor product by the Hecke recursion at every prime. In detail, with \(A_{p^e},B_{p^e}\) the two normalized Fourier coefficients at index \(p^e\) and \(\alpha_i,\beta_h\) the two pairs of Hecke roots at \(p\), the local identity is
+\[
+ \sum_{e\ge0} A_{p^e}B_{p^e}T^e
+   =\frac{1-p^D T^2}{\prod_{i,h=1}^2(1-\alpha_i\beta_h T)} .
+\]
+It follows by multiplying the two geometric-sum expressions for the coefficients and summing in \(e\), with repeated roots allowed by polynomial identity. This proves (21) also at \(u=a+1\), where \(z=n\) and both the Eisenstein sum and the Euler product converge absolutely. For instance at \(u=a+1\) the strip integral is bounded by \(y^{m/2-1}\) as \(y\to0\) (with \(m/2-1\ge0\)) since \(|f\bar g|\ll y^{-(D+2)/2}\) there, and decays exponentially as \(y\to\infty\). The integral on the right of (20) is \(\pi^{a+1} I(a+1)/b!\) since \(r=l+a\).
+
+Here are details of the zero-shift reflection underlying \cite[{Lemma 7.6}]{BC}. The lattice \(\Lambda=y^{-1/2}(\mathbb Z\tau+\mathbb Z)\) has covolume one and dual \(i\Lambda\). Poisson summation for \(\bar v^w\exp(-\pi t|v|^2)\) gives
+\[
+ \Theta_w(t)=t^{-1-w}\Theta_w(1/t),\qquad
+ \Theta_w(t)=\sum_{v\in\Lambda}\bar v^w\exp(-\pi t|v|^2).
+\]
+For \(w=0\) include the zero term as one. In fact Fourier transformation contributes \((-i)^w\) by differentiation of the Gaussian, and the rotation to the dual contributes the same factor. Their product is one because \(w\) is even. The Mellin integral against \(t^{u+w}\,dt/t\), omitting the zero term, gives \(\pi^{-w}y^{w/2}G_w(\tau,u)\). Splitting at one and using the theta identity gives
+\[
+            G_w(\tau,u)=G_w(\tau,1-w-u).
+\]
+For \(w=0\) the additional terms are \(1/(u-1)-1/u\), invariant under reflection. The continuation commutes with integration in (21). To see the required bounds, on \(\mathcal F\) the length of \(y^{-1/2}(c\tau+d)\) is at least a fixed multiple of \((c^2+d^2)^{1/2}/\sqrt y\). For \(t\ge1\) absorb the polynomial factor into half the Gaussian and bound the remainder by \(C_A(y/t)^A(c^2+d^2)^{-A}\) for \(A\) arbitrarily large. Both split integrals thus grow at most polynomially in \(y\) on compact parameter sets away from poles. Cusp decay suffices. In the case \(w=0\) we have \(a=b>0\), so both evaluation points avoid the poles.
+
+In particular \(I(a+1)=I(-b)\). In (21) as \(u\to-b\) one has \(z\to j+1\) and \(u+w\to-a\). The simple pole of \(\Gamma(u+w)\) has residue \((-1)^a/a!\), while \(\Gamma(z)\) tends to \(j!\). Thus
+\[
+ I(-b)\sim \pi^{b-j-1}L'(f\otimes g,j+1),\qquad
+ \langle r_{\mathcal D}\xi,\Omega_{f,g}\rangle
+       \sim \pi^{j+a+1+b-j-1}L'(f\otimes g,j+1). \tag{22}
+\]
+The exponent is \(m\), which is even. By (17) this is precisely the generator assertion (4), up to \(E^\times\). All operations in \S{}9 were rational and independent of \(f,g\). Applying Theorem A once to \(\xi\) preserves all the pairings in (22) simultaneously.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{KLZ}
+
+\bibitem[BC]{BC} F. Brunault and M. Chida, Regulators for Rankin--Selberg products of modular forms, \emph{Ann. Math. Qu\'e.} \textbf{40} (2016), 221--249. All internal references follow the authors' revision dated 31 October 2015, in particular \S{}10 on p.~21.
+
+\bibitem[D]{D} P. Deligne, La conjecture de Weil, I, \emph{Publ. Math. IH\'ES} \textbf{43} (1974), 273--307.
+
+\bibitem[DM]{DM} C. Deninger and J. Murre, Motivic decomposition of abelian schemes and the Fourier transform, \emph{J. Reine Angew. Math.} \textbf{422} (1991), 201--219.
+
+\bibitem[DR]{DR} P. Deligne and M. Rapoport, Les sch\'emas de modules de courbes elliptiques, in \emph{Modular Functions of One Variable II}, Lecture Notes in Math. \textbf{349}, Springer, 1973, 143--316.
+
+\bibitem[DS]{DS} C. Deninger and A. J. Scholl, The Beilinson conjectures, in \emph{L-functions and Arithmetic}, London Math. Soc. Lecture Note Ser. \textbf{153}, Cambridge University Press, 1991, 173--209.
+
+\bibitem[F]{F} W. Fulton, Rational equivalence on singular varieties, \emph{Publ. Math. IH\'ES} \textbf{45} (1975), 147--167.
+
+\bibitem[G]{G} H. Gillet, K-theory and intersection theory, in \emph{Handbook of K-Theory}, Springer, 2005, Chapter II.2.
+
+\bibitem[G2]{G2} H. Gillet, Riemann--Roch theorems for higher algebraic \(K\)-theory, \emph{Adv. Math.} \textbf{40} (1981), 203--289.
+
+\bibitem[GS]{GS} H. Gillet and C. Soul\'e, Intersection theory using Adams operations, \emph{Invent. Math.} \textbf{90} (1987), 243--277.
+
+\bibitem[KLZ]{KLZ} G. Kings, D. Loeffler and S. L. Zerbes, Rankin--Eisenstein classes for modular forms, \emph{Amer. J. Math.} \textbf{142} (2020), 79--138.
+
+\bibitem[Ku]{Ku} E. Kunz, Characterizations of regular local rings of characteristic \(p\), \emph{Amer. J. Math.} \textbf{91} (1969), 772--784.
+
+\bibitem[L]{L} M. Levine, Bloch's higher Chow groups revisited, \emph{Ast\'erisque} \textbf{226} (1994), 235--320.
+
+\bibitem[M]{M} A. J. Scholl, Motives for modular forms, \emph{Invent. Math.} \textbf{100} (1990), 419--430.
+
+\bibitem[Ma]{Ma} H. Matsumura, \emph{Commutative Ring Theory}, Cambridge Studies in Advanced Mathematics \textbf{8}, Cambridge University Press, 1986.
+
+\bibitem[Q]{Q} D. Quillen, Higher algebraic K-theory I, in \emph{Algebraic K-Theory I. Higher K-Theories}, Lecture Notes in Math. \textbf{341}, Springer, 1973, 85--147.
+
+\bibitem[S]{S} A. J. Scholl, Integral elements in K-theory and products of modular curves, in \emph{The Arithmetic and Geometry of Algebraic Cycles}, NATO Sci. Ser. C Math. Phys. Sci. \textbf{548}, Kluwer, 2000, 467--489.
+
+\bibitem[So]{So} C. Soul\'e, Op\'erations en K-th\'eorie alg\'ebrique, \emph{Canad. J. Math.} \textbf{37} (1985), 488--550.
+
+\bibitem[So1]{So1} C. Soul\'e, Groupes de Chow et \(K\)-th\'eorie de vari\'et\'es sur un corps fini, \emph{Math. Ann.} \textbf{268} (1984), 317--345.
+
+\end{thebibliography}
+
+\end{document}
