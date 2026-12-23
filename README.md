@@ -1,29 +1,26 @@
 # Integrality Costs Nothing in Beilinson's Conjecture for Level-One Modular Forms
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Integrality Costs Nothing in Beilinson's Conjecture for Level-One Modular Forms*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/LSZRX.TJEOG  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25569092  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25323085  
+**Hexagon:** https://hexagonmath.org/2612.04121  
 
 ## Summary
 
-For every tensor product of level-one cuspidal modular motives, in every weight strictly to the right of the central boundary, we prove that the image of the Beilinson regulator is unchanged when motivic cohomology is restricted to classes integral at every finite prime. Here integrality is in the sense of Scholl, with rational coefficients. The statement includes arbitrary tensor length and all realization summands cut out by algebraic correspondences. We do not assume Chow projectors onto individual eigenforms, the standard conjectures, or the Tate or Parshin conjectures.
-
-As an application, let `f` and `g` be normalized cuspidal eigenforms of level one and weights `k + 2` and `l + 2`. For every integer `0 ≤ j ≤ min(k, l)` with `2j < k + l`, we construct an integral motivic class whose projected regulator generates the Beilinson line for the leading term of the Rankin–Selberg `L`-function at `j + 1`. This proves the integral existence part of Beilinson's conjecture throughout this range, including self-products. The key is a polynomial in Hecke correspondences which annihilates the localization boundary at a prescribed prime and acts invertibly on the entire parabolic realization. A change of auxiliary level makes the construction work at every prime.
+For every tensor product of level-one cuspidal modular motives, in every weight strictly to the right of the central boundary, we prove that the image of the Beilinson regulator is unchanged when motivic cohomology is restricted to classes integral at every finite prime. Here integrality is in the sense of Scholl, with rational coefficients. The statement includes arbitrary tensor length and all realization summands cut out by algebraic correspondences. We do not assume Chow projectors onto individual eigenforms, the standard conjectures or the Tate or Parshin conjectures. As an application, let f and g be normalized cuspidal eigenforms of level one and weights k+2 and l+2. For every integer 0 ≤ j ≤ min(k,l) with 2j < k+l, we construct an integral motivic class whose projected regulator generates the Beilinson line for the leading term of the Rankin–Selberg L-function at j+1. This proves the integral existence part of Beilinson's conjecture throughout this range, including self-products. The key is a polynomial in Hecke correspondences which annihilates the localization boundary at a prescribed prime and acts invertibly on the entire parabolic realization. A change of auxiliary level makes the construction work at every prime.
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/integral_beilinson_regulators_modular_motives_v1.pdf` | Frozen `v1` manuscript PDF (14 pages) |
-| `paper/integral_beilinson_regulators_modular_motives.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`ModBeilinsonReg`, `22` unconditional `PROVED` + `5` conditional `PROVED GIVEN` = `27` mapped declarations across `16` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/integral_beilinson_regulators_modular_motives_v2.pdf` — Frozen `v2` manuscript PDF (14 pages).
+- `paper/integral_beilinson_regulators_modular_motives_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`22` unconditional `PROVED` + `5` conditional `PROVED GIVEN` = `27` mapped declarations, `0` custom axioms; geometric Theorems A and B kept in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and check with `lake comparator` using `nanoda 0.4.32` the algebraic core of the proofs of Theorems A and B: a power of the Hecke polynomial that kills the localization boundary at a prime and acts invertibly on the Betti realization, the Cayley–Hamilton correction that keeps every regulator value, and its repetition over the finitely many exceptional primes, together with the centrality step of Section 6, the cubical homotopy of Section 4, the kernel identity (19), the local Hecke identity, the `Γ` residue, and degree/twist bookkeeping. The geometric inputs on motivic cohomology and Chow correspondences, regulator compatibility, and specializations of cited results of Soulé, Deligne, and Scholl enter as explicit hypotheses; geometric Theorems A and B themselves remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 20 of 27 checked statements are proved unconditionally (the integer root-product polynomial 13, scalar Betti nonvanishing and Cayley–Hamilton correction 15 in Section 7, parity and degree bounds in Sections 3, 4, 6, and 9, face factorization in Section 4, range, self-product, Gamma-factor, Hodge-count, Euler-factor, and ten-value Ramanujan checks in Section 8, and divisor-degree, finite-Fourier, kernel 19, local-Hecke, exponent, weight-zero, and Gamma-residue steps in Sections 9 and 10), and 7 (cubical homotopy in Section 4, centrality and display 12 in Section 6, boundary annihilation 14, Betti invertibility, and single-prime correction in Section 7, the all-primes regulator deduction of Theorem A, and the deduction of Theorem B from Theorem A in Section 8) are proved from cited Frobenius, purity, regulator, and integrality results from Soule, 1985, Deligne, 1974, Scholl, 1990 and 2000, Gillet, 1981, Deninger and Scholl, 1991, and Brunault and Chida, 2016 together with unformalized geometric inputs of this paper including finiteness of each class's exceptional primes in Section 3, the cubical face identities in Section 4, and the correspondence identities of Lemmas 2.1, 3.1, 5.1, and 6.1 and displays 9 and 11, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Full Theorems A and B, Lemmas 2.1, 3.1, 5.1, and 6.1, Kuga–Sato varieties, motivic cohomology, Deligne cohomology, Beilinson regulators, and Rankin–Selberg L-functions are not formalized as stated.
 
 ## How to Verify
 

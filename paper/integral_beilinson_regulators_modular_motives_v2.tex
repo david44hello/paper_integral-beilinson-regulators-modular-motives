@@ -24,22 +24,32 @@
 \subjclass[2020]{Primary 19F27; Secondary 11F67, 14C25, 11G18}
 \keywords{Beilinson conjectures, regulators, integral motivic cohomology, Kuga--Sato varieties, Rankin--Selberg $L$-functions, Hecke correspondences}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25323086}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/LSZRX.TJEOG}{mathpreprints.org/LSZRX.TJEOG}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
 For every tensor product of level-one cuspidal modular motives, in every weight strictly to the right of the central boundary, we prove that the image of the Beilinson regulator is unchanged when motivic cohomology is restricted to classes integral at every finite prime. Here integrality is in the sense of Scholl, with rational coefficients. The statement includes arbitrary tensor length and all realization summands cut out by algebraic correspondences. We do not assume Chow projectors onto individual eigenforms, the standard conjectures or the Tate or Parshin conjectures.
 
-As an application, let \(f\) and \(g\) be normalized cuspidal eigenforms of level one and weights \(k+2\) and \(l+2\). For every integer \(0\le j\le\min(k,l)\) with \(2j<k+l\), we construct an integral motivic class whose projected regulator generates the Beilinson line for the leading term of the Rankin--Selberg \(L\)-function at \(j+1\). This proves the integral existence part of Beilinson's conjecture throughout this range, including self-products. The key is a polynomial in Hecke correspondences which annihilates the localization boundary at a prescribed prime and acts invertibly on the entire parabolic realization. A change of auxiliary level makes the construction work at every prime. Elementary steps of the proofs are verified in Lean.\footnotemark
+As an application, let \(f\) and \(g\) be normalized cuspidal eigenforms of level one and weights \(k+2\) and \(l+2\). For every integer \(0\le j\le\min(k,l)\) with \(2j<k+l\), we construct an integral motivic class whose projected regulator generates the Beilinson line for the leading term of the Rankin--Selberg \(L\)-function at \(j+1\). This proves the integral existence part of Beilinson's conjecture throughout this range, including self-products. The key is a polynomial in Hecke correspondences which annihilates the localization boundary at a prescribed prime and acts invertibly on the entire parabolic realization. A change of auxiliary level makes the construction work at every prime.\footnotemark[2]
 \end{abstract}
-\footnotetext{We verify in Lean 4 the algebraic core of the proofs of Theorems A and B, checked with \texttt{lake comparator} using \texttt{nanoda} 0.4.32: a power of the Hecke polynomial that kills the localization boundary at a prime and acts invertibly on the Betti realization, the Cayley--Hamilton correction that keeps every regulator value, and its repetition over the finitely many exceptional primes. The geometric inputs on motivic cohomology and Chow correspondences, the regulator compatibility, and specializations of the cited results of Soul\'e, Deligne and Scholl enter as hypotheses. Lean~source:\newline \url{https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{5.6}{6.4}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 21:49 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25323086}{doi:10.5281/zenodo.25323086} (latest \href{https://doi.org/10.5281/zenodo.25323085}{25323085}) $\cdot$ \href{https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.04121}{Hexagon 2612.04121}
+\item \textbf{2026-12-23, 15:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25569092}{doi:10.5281/zenodo.25569092} $\cdot$ \href{https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_integral-beilinson-regulators-modular-motives/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 20 of 27 checked statements are proved unconditionally (the integer root-product polynomial~13, scalar Betti nonvanishing and Cayley--Hamilton correction~15 in~Section~7, parity and degree bounds in~Sections~3, 4, 6, and~9, face factorization in~Section~4, range, self-product, Gamma-factor, Hodge-count, Euler-factor, and ten-value Ramanujan checks in~Section~8, and divisor-degree, finite-Fourier, kernel~19, local-Hecke, exponent, weight-zero, and Gamma-residue steps in~Sections~9 and~10), and 7 (cubical homotopy in~Section~4, centrality and display~12 in~Section~6, boundary annihilation~14, Betti invertibility, and single-prime correction in~Section~7, the all-primes regulator deduction of~Theorem~A, and the deduction of~Theorem~B from~Theorem~A in~Section~8) are proved from cited Frobenius, purity, regulator, and integrality results from~\cite{So}, \cite{D}, \cite{M}, \cite{G2}, \cite{DS}, \cite{S}, and~\cite{BC} together with unformalized geometric inputs of this paper including finiteness of each class's exceptional primes in~Section~3, the cubical face identities in~Section~4, and the correspondence identities of~Lemmas~2.1, 3.1, 5.1, and~6.1 and displays~9 and~11, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Full~Theorems~A and~B, Lemmas~2.1, 3.1, 5.1, and~6.1, Kuga--Sato varieties, motivic cohomology, Deligne cohomology, Beilinson regulators, and Rankin--Selberg L-functions are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -428,7 +438,7 @@ In particular \(I(a+1)=I(-b)\). In (21) as \(u\to-b\) one has \(z\to j+1\) and \
 The exponent is \(m\), which is even. By (17) this is precisely the generator assertion (4), up to \(E^\times\). All operations in \S{}9 were rational and independent of \(f,g\). Applying Theorem A once to \(\xi\) preserves all the pairings in (22) simultaneously.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{KLZ}
 
