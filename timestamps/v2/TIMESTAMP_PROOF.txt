@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 15:04:13 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: c816517419c582fa9f9094b7825b6ac718ef8f9d68f8c8fa42d1be490859e8ac
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 15:04:12 UTC (signed by DigiCert, serial 0x4E89BFE56AF292D5576B1C03C3D5549A; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 15:04 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981319 at 2026-12-23 15:19:56 UTC (block hash 00000000000000000001b5de86ee668b9dc823a7b276027e63519d1802d0a839; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -23,8 +23,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 c816517419c582fa9f9094b7825b6ac718ef8f9d68f8c8fa42d1be490859e8ac) at 2026-12-23 15:04:12 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): integral_beilinson_regulators_modular_motives_v2_frozen.pdf.tsr certifies integral_beilinson_regulators_modular_motives_v2_frozen.pdf (SHA-256 11c9fd184ae756d4bd4ee8b6bc037aa0217901db919a2b91cb6485cd27ef4468) at 2026-12-23 15:04:12 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 c816517419c582fa9f9094b7825b6ac718ef8f9d68f8c8fa42d1be490859e8ac) — Pending Bitcoin confirmation — submitted 2026-12-23 15:04 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): integral_beilinson_regulators_modular_motives_v2_frozen.pdf.ots certifies integral_beilinson_regulators_modular_motives_v2_frozen.pdf (SHA-256 11c9fd184ae756d4bd4ee8b6bc037aa0217901db919a2b91cb6485cd27ef4468) — Pending Bitcoin confirmation — submitted 2026-12-23 15:04 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 c816517419c582fa9f9094b7825b6ac718ef8f9d68f8c8fa42d1be490859e8ac) — Confirmed in Bitcoin block #981319 at 2026-12-23 15:19:56 UTC (block 00000000000000000001b5de86ee668b9dc823a7b276027e63519d1802d0a839).
+- OpenTimestamps (.ots): integral_beilinson_regulators_modular_motives_v2_frozen.pdf.ots certifies integral_beilinson_regulators_modular_motives_v2_frozen.pdf (SHA-256 11c9fd184ae756d4bd4ee8b6bc037aa0217901db919a2b91cb6485cd27ef4468) — Confirmed in Bitcoin block #981319 at 2026-12-23 15:19:56 UTC (block 00000000000000000001b5de86ee668b9dc823a7b276027e63519d1802d0a839).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
